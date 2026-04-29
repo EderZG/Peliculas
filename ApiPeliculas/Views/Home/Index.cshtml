@@ -1,0 +1,62 @@
+﻿@model IEnumerable < DaoPelis.Model.ClasesExt.PeliculasExt>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Agregar")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaEstreno)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.idGenero)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.extensionImagen)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.nombre)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.fechaEstreno)
+        </td>
+        <td>
+            @item.ctl_genero.genero
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.extensionImagen)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.idPelicula }) |
+            @Html.ActionLink(
+                "Borrar con JsonResponse",
+                "DeleteCJ",
+                new { id = item.idPelicula },
+                new { onclick = "return confirm('¿Seguro que deseas eliminar esta película?');" }
+            )
+
+            @Html.ActionLink(
+                "Borrar sin JsonResponse",
+                "DeleteSJ",
+                new { id = item.idPelicula },
+                new { onclick = "return confirm('¿Seguro que deseas eliminar esta película?');" }
+            )
+        </td>
+    </tr>
+}
+
+</table>
